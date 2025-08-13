@@ -12,14 +12,19 @@ import lombok.extern.slf4j.Slf4j;
 @SpringBootApplication
 public class SpPizzaApplication  implements CommandLineRunner{
 
+	final PizzaConfig pizzaConfig;
+
+	public SpPizzaApplication(PizzaConfig pizzaConfig) {
+		this.pizzaConfig = pizzaConfig;
+	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(SpPizzaApplication.class, args);
 	}
 
     @Override
     public void run(String... args) {
-		final PizzaConfig pizzaConfig = new PizzaConfig("Pepperoni", "Tomato", "Thin");
-        log.info("\nPizza Configuration: Topping: {}, Sauce: {}, Crust: {}",
+		log.info("\nPizza Configuration: Topping: {}, Sauce: {}, Crust: {}",
 				pizzaConfig.getTopping(),
 				pizzaConfig.getSauce(),
 				pizzaConfig.getCrust()
